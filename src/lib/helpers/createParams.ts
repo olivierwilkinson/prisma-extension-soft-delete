@@ -9,10 +9,14 @@ const uniqueIndexFieldsByModel: Record<string, string[]> = {};
 
 Prisma.dmmf.datamodel.models.forEach((model) => {
   // add unique fields derived from indexes
+  // Note: uniqueFields may be undefined when using Prisma 7+ with driver adapters
+  // as the DMMF is simplified in that context
   const uniqueIndexFields: string[] = [];
-  model.uniqueFields.forEach((field) => {
-    uniqueIndexFields.push(field.join("_"));
-  });
+  if (model.uniqueFields) {
+    model.uniqueFields.forEach((field) => {
+      uniqueIndexFields.push(field.join("_"));
+    });
+  }
   uniqueIndexFieldsByModel[model.name] = uniqueIndexFields;
 
   // add id field and unique fields from @unique decorator
