@@ -1,6 +1,6 @@
 {
-  "name": "prisma-extension-soft-delete",
-  "version": "1.0.0-semantically-released",
+  "name": "@roundtreasury/prisma-extension-soft-delete",
+  "version": "1.2.0",
   "description": "Prisma extension for soft deleting records",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -29,7 +29,7 @@
   "author": "Olivier Wilkinson",
   "license": "Apache-2.0",
   "dependencies": {
-    "prisma-extension-nested-operations": "^1.0.1"
+    "@roundtreasury/prisma-extension-nested-operations": "1.5.0"
   },
   "peerDependencies": {
     "@prisma/client": "*"
@@ -54,7 +54,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/olivierwilkinson/prisma-extension-soft-delete.git"
+    "url": "https://github.com/round-cash/prisma-extension-soft-delete.git"
   },
   "release": {
     "branches": [
